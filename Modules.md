@@ -1,6 +1,6 @@
 # Introduction
 
-Welcome to the Modules section of the ROS for the Alphabot2 Wiki. This section provides detailed information about the various modules available for the Alphabot2, including their functionalities, installation instructions, and usage guides.
+Welcome to the [Modules](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Modules) section of the [ROS for the Alphabot2 Wiki](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki). This section provides detailed information about the various modules available for the Alphabot2, including their functionalities, installation instructions, and usage guides.
 
 In this section, you will find the following:
 - **[Installing All Modules](#installing-all-modules):** Instructions for cloning the entire repository to access all available modules.
@@ -40,7 +40,7 @@ roslaunch ROS-for-the-Alphabot2 launch_all.launch enable_raw:=true base_link_dia
 
 # Motor Driver Node
 
-The Web Control module is a ROS node that provides moving, and pan and tilt functionalities to the Alphabot2. It allows users to control the robot via a web interface.
+The `web_control` module is a ROS node that provides moving, and pan and tilt functionalities to the Alphabot2. It allows users to control the robot via a web interface.
 
 ## Installation
 
@@ -58,6 +58,7 @@ cp -rf ROS-for-the-Alphabot2/web_control ~/catkin_ws/src
 
 ## Launching the ROS node
 
+To launch the `web_control` node individually you can type:
 ```bash
 cd ~/catkin_ws
 source devel/setup.bash
