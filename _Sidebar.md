@@ -2,5 +2,4 @@
  2. [Getting Started](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Getting-Started)
  3. [Modules](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Modules)
  4. [Known Issues](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Known-Issues)
- 5. [Known Issues](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Known-Issues)
- 6. [Other Resources](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Other-Resources)
+ 5. [Other Resources](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Other-Resources)
