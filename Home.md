@@ -1,1 +1,1 @@
-Welcome to the ROS-for-the-Alphabot2 wiki!
+Welcome to the ROS for the Alphabot2 Wiki! This guide is designed to assist students and enthusiasts in setting up, configuring, and programming the Waveshare Alphabot2 using the Robot Operating System (ROS). This resource is particularly curated for the [Autonomous Systems curricular unit](https://fenix.tecnico.ulisboa.pt/disciplinas/SAut23/2023-2024/2-semestre/objectivos) at [Instituto Superior Técnico (IST)](https://tecnico.ulisboa.pt/en/), which aims to provide a hands-on approach to learning robotics.
