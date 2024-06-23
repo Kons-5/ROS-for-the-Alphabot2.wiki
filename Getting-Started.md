@@ -1,6 +1,9 @@
 # Content
 * [Before Starting](#before-starting)
 * [Installation Guide](#installation-guide)
+  * [Prepare the SD Card](#prepare-the-sd-card)
+  * [Connect remotely to your Raspberry Pi](#connect-remotely-to-your-raspberry-pi)
+  * [Install ROS Noetic on Raspberry Pi](#install-ros-noetic-on-raspberry-pi)
 
 # Before Starting
 
@@ -63,6 +66,37 @@ These instructions ensure that your Raspberry Pi is properly configured for remo
 Eject your SD card and insert it into your Raspberry Pi to continue to the next step.
 
 ## 2. Connect remotely to your Raspberry Pi
+
+To connect to your Raspberry Pi remotely, you need two things:
+
+- Its IP address on the local network
+- An SSH client (SSH is a communication protocol between machines)
+
+This is essential if you are running your device headless, but it’s also useful for accessing your Pi from anywhere.
+
+### Determining the Pi’s IP Address
+
+The easiest way to find your Raspberry Pi’s IP address is by checking the connected devices list on your WiFi router’s dashboard. Look for the hostname you set during setup, which in our case is `Alphabot2-00`.
+
+If you don’t have access to your router dashboard, you can temporarily connect a monitor and keyboard to your Raspberry Pi and run:
+
+```bash
+hostname -I
+```
+
+This command will return your device’s IP address.
+
+### Connecting via SSH
+
+Once you have the IP address, you can connect to your Raspberry Pi using an SSH client. For our setup, use the following command:
+
+```bash
+ssh alphabot2@<your IP>
+```
+
+Replace `<your IP>` with the IP address of your Raspberry Pi.
+
+## 3. Install ROS Noetic on Raspberry Pi
 
 
 
