@@ -13,7 +13,7 @@ This guide uses Ubuntu 20.04.6 LTS Server for this setup. As previously mentione
 
 This guide provides a brief overview of the installation process on a machine running Ubuntu. For detailed instructions, please refer to the [Official Ubuntu Guide](https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#1-overview)
 
-### 1. Prepare the SD Card
+## 1. Prepare the SD Card
 
 First, insert the microSD card into your computer. Then run:
 
@@ -39,6 +39,31 @@ Afterwards, open the `CHOOSE OS` menu, scroll down the menu and click `Other gen
 <image src="https://github.com/Kons-5/ROS-for-the-Alphabot2/assets/80886847/0d77dd29-9bdf-45d3-896d-5e43c3549de9"/>
 </p>
 
-Lastly, click the `Choose Storage` menu and select the microSD card you have inserted.
+Lastly, click the `Choose Storage` menu and select the microSD card you have inserted. Afterward, click `Next`, and you will be presented with the following menu:
+
+<p align="center">
+<image src="https://github.com/Kons-5/ROS-for-the-Alphabot2/assets/80886847/11d7e840-51f9-4943-aaf5-198e0e467db3"/>
+</p>
+
+The Advanced options menu allows you to preconfigure a variety of network settings that would previously have required manual editing after flashing the SD card. Click `Edit Settings` to set the Raspberry Pi's username, hostname, and configure a wireless network to connect automatically on startup. This step is crucial for enabling remote connection via SSH.
+
+<p align="center">
+<image src="https://github.com/Kons-5/ROS-for-the-Alphabot2/assets/80886847/a530b2a0-70eb-4c6c-af57-4ac95bb5ddc2"/>
+</p>
+
+Next, navigate to the Services section and enable SSH as shown below:
+
+
+<p align="center">
+<image src="https://github.com/Kons-5/ROS-for-the-Alphabot2/assets/80886847/19d89308-fe31-412d-8fff-f5f534c0c73b"/>
+</p>
+
+These instructions ensure that your Raspberry Pi is properly configured for remote access and ready for further setup. Once you have entered your details, click `Save` and then `Yes` to flash your SD card!
+
+Eject your SD card and insert it into your Raspberry Pi to continue to the next step.
+
+## 2. Connect remotely to your Raspberry Pi
+
+
 
 
