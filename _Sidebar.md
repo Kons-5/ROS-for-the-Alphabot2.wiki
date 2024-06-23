@@ -1,6 +1,6 @@
-## [Home](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki)
-- **Ros for the alphabot2**
-  - [Introduction](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki#implementation-status)
-  - [Implementation Status](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki#implementation-status)
-## [Modules](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Modules)
-## [Known Issues](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Known-Issues)
+#### [Home](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki)
+#### [Getting Started](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Getting-Started)
+#### [Modules](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Modules)
+#### [Known Issues](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Known-Issues)
+#### [Known Issues](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Known-Issues)
+#### [Other Resources](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Other-Resources)
