@@ -27,7 +27,10 @@ source devel/setup.bash
 roslaunch ROS-for-the-Alphabot2 launch_all.launch
 ```
 
-The `launch_all.launch` file is designed to start all necessary nodes for the Alphabot2, such as the `raspicam_node`. Please inspect this file and tweak it to your needs if you have additional nodes or specific configurations.
+The `launch_all.launch` file is designed to start all necessary nodes for the Alphabot2. Please inspect this file and tweak it to your needs if you have additional nodes or specific configurations. By default, the launch file runs the following nodes:
+- `raspicam_node`
+- `web_control`
+- `...`
 
 ## Configuration
 
@@ -80,4 +83,17 @@ Alternatively, the default values can be overwritten inside the `web_control.lau
 <!-- Default parameters -->
 <arg name="base_link_diameter" default="0.1" />
 <arg name="max_speed" default="1.5" />
+```
+
+## Usage
+
+After connecting to the Alphabot2 via SSH and launching the node, simply type the Alphabot2's IP address in a web browser followed by the port 8000 to teleoperate the robot in your computer. This is,
+```
+https://[ALPHABOT2'S IP]:8000/
+```
+This can be found through the router's user interface (instructions may vary with the model). 
+
+Alternatively, one might use the Alphabot's local name:
+```
+https://Alphabot2-00.local:8000/
 ```
