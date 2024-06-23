@@ -4,7 +4,7 @@ Welcome to the Modules section of the ROS for the Alphabot2 Wiki. This section p
 
 In this section, you will find the following:
 - **[Installing All Modules](#installing-all-modules):** Instructions for cloning the entire repository to access all available modules.
-- **[Web Control](#web-control):** A ROS node that enables moving, and pan and tilt functionalities via a web interface.
+- **[Motor Driver Node](#motion-driver-node):** A ROS node that enables moving, and pan and tilt functionalities via a web interface.
 - *(More modules will be added as they are developed.)*
 
 The modules can be installed as a pack inside a "super node" or they may be installed individually.
@@ -38,7 +38,7 @@ Examples:
 roslaunch ROS-for-the-Alphabot2 launch_all.launch enable_raw:=true base_link_diameter:=0.12 max_speed:=1.2
 ```
 
-# Web Control
+# Motor Driver Node
 
 The Web Control module is a ROS node that provides moving, and pan and tilt functionalities to the Alphabot2. It allows users to control the robot via a web interface.
 
