@@ -19,13 +19,15 @@ git clone https://github.com/Kons-5/ROS-for-the-Alphabot2
 
 ## Launching the ROS node
 
-This repository includes a "super node" setup, which allows you to launch all nodes within this repository using a single launch file called `launch_all.launch`.
+This repository includes a "super node" setup, which allows you to launch all nodes within this repository using a single launch file called `launch_all.launch`:
 
 ```bash
 cd ~/catkin_ws
 source devel/setup.bash
 roslaunch ROS-for-the-Alphabot2 launch_all.launch
 ```
+
+The `launch_all.launch` file is designed to start all necessary nodes for the Alphabot2, such as the `raspicam_node`. Please inspect this file and tweak it to your needs if you have additional nodes or specific configurations.
 
 ## Configuration
 
@@ -78,5 +80,3 @@ Alternatively, the default values can be overwritten inside the `web_control.lau
 <arg name="base_link_diameter" default="0.1" />
 <arg name="max_speed" default="1.5" />
 ```
-
-# (...) future modules...
