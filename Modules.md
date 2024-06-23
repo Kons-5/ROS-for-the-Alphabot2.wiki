@@ -3,7 +3,7 @@
 Welcome to the Modules section of the ROS for the Alphabot2 Wiki. This section provides detailed information about the various modules available for the Alphabot2, including their functionalities, installation instructions, and usage guides.
 
 In this section, you will find the following:
-- **[Installing all modules](#installing-all-modules):** Instructions for cloning the entire repository to access all available modules.
+- **[Installing All Modules](#installing-all-modules):** Instructions for cloning the entire repository to access all available modules.
 - **[Web Control](#web-control):** A ROS node that enables moving, and pan and tilt functionalities via a web interface.
 - *(More modules will be added as they are developed.)*
 
