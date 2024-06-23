@@ -20,6 +20,6 @@ This wiki covers a comprehensive range of topics, including:
 | Feature                  | Status          | Notes                                         |
 |--------------------------|-----------------|-----------------------------------------------|
 | ROS Setup and Installation | Complete        | ROS installation on Raspberry Pi       |
-| Motor Driver Node        | In Progress       | Basic motor control via ROS node  developing Basic teleoperation using keyboard inputs            |
+| Motor Driver Node        | In Progress       | Basic motor control via ROS node developing basic teleoperation using keyboard inputs            |
 | Sensor Integration       | In Progress     | Developing node for Infrared Obstacle Avoidance and Tracking Sensor |
 | Known Issues             | Ongoing         | Regular updates with newly discovered issues  |
