@@ -4,6 +4,7 @@
   * [Prepare the SD Card](#prepare-the-sd-card)
   * [Connect remotely to your Raspberry Pi](#connect-remotely-to-your-raspberry-pi)
   * [Install ROS Noetic on Raspberry Pi](#install-ros-noetic-on-raspberry-pi)
+  * [Optimizing ROS on Raspberry Pi](optimizing-ros-on-raspberry-pi)
 
 # Before Starting
 
@@ -98,6 +99,135 @@ Replace `<your IP>` with the IP address of your Raspberry Pi.
 
 ## 3. Install ROS Noetic on Raspberry Pi
 
+To install ROS, you'll only need a terminal. Open a terminal  via SSH as shown in the previous step.
 
+You can find the complete reference to install ROS on the [ROS Wiki](http://wiki.ros.org/). Here, we’ll cover the essential steps and packages needed to get started.
 
+#### Configure Ubuntu Repositories
 
+Enable the restricted, universe, and multiverse repositories (which will probably be enabled by default):
+
+```bash
+sudo add-apt-repository universe
+sudo add-apt-repository restricted
+sudo add-apt-repository multiverse
+```
+
+#### Setup Sources
+
+Add the ROS repository to your sources list:
+
+```bash
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt install curl # if you haven't already installed curl
+curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+sudo apt update
+```
+
+#### Install ROS Core Packages
+
+Install the base ROS packages:
+
+```bash
+sudo apt install ros-noetic-ros-base
+```
+
+This will install the essential packages required to create nodes using topics and services.
+
+To install additional ROS packages, use:
+
+```bash
+sudo apt install ros-noetic-PACKAGE_NAME
+```
+
+For example, to install the Robot State Publisher package:
+
+```bash
+sudo apt install ros-noetic-robot-state-publisher
+```
+
+#### Install Additional Tools and Dependencies
+
+To install tools and dependencies for building ROS packages, run:
+
+```bash
+sudo apt install python3-rosdep python3-rosinstall python3-rosinstall-generator python3-wstool build-essential
+```
+
+#### Setup rosdep
+
+Install and initialize rosdep:
+
+```bash
+sudo apt install python3-rosdep
+sudo rosdep init
+rosdep update
+```
+
+#### Setup Your Environment
+
+Before using ROS, set up your environment:
+
+```bash
+source /opt/ros/noetic/setup.bash
+```
+
+To avoid running this command in every new terminal session, add it to your `.bashrc`:
+
+```bash
+echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
+```
+
+#### Start Developing
+
+Create a catkin workspace:
+
+```bash
+mkdir -p ~/catkin_ws/src
+cd ~/catkin_ws
+catkin_make
+```
+
+Source your catkin workspace:
+
+```bash
+echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
+```
+
+With this setup, you're ready to develop with ROS on your Raspberry Pi.
+
+## 4. Optimizing ROS on Raspberry Pi
+The Raspberry Pi, while versatile and powerful for its size, has limitations in terms of processing power, memory, and storage space. To ensure optimal performance when running ROS, it's important to follow best practices to minimize resource consumption and avoid performance bottlenecks. Here are some key practices to consider:
+
+#### Compile with Fewer Cores
+
+Compiling large ROS packages can be resource-intensive. Use `catkin_make` with fewer cores to avoid overwhelming the Raspberry Pi's limited resources. For example:
+
+```bash
+catkin_make -j2 -l2
+```
+This uses only 2 cores, reducing the risk of crashes and freezes during compilation.
+
+To make this the default command, you can create an alias in your `.bashrc` file. Open your `.bashrc` file with a text editor:
+
+```bash
+nano ~/.bashrc
+```
+
+Add the following line at the end of the file:
+
+```bash
+alias catkin_make='catkin_make -j2 -l2'
+```
+
+Save the file and reload the `.bashrc`:
+
+```bash
+source ~/.bashrc
+```
+
+Now, every time you run `catkin_make`, it will use only 2 cores by default.
+
+#### Externalize Heavy Computation Work
+
+Offload heavy computation tasks to a more powerful machine. For instance, use the Raspberry Pi for real-time sensor data processing and a remote computer for intensive path planning. This can be done using ROS's multi-machine setup. We will recall this later in the modules section.
