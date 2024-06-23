@@ -2,8 +2,39 @@
 
 Welcome to the Modules section of the ROS for the Alphabot2 Wiki. This section provides detailed information about the various modules available for the Alphabot2, including their functionalities, installation instructions, and usage guides.
 
+In this section, you will find the following:
+- **[Installing all modules](#installing-all-modules):** Instructions for cloning the entire repository to access all available modules.
 - **[Web Control](#web-control):** A ROS node that enables moving, and pan and tilt functionalities via a web interface.
 - *(More modules will be added as they are developed.)*
+
+The modules can be installed as a pack inside a "super node" or they may be installed individually.
+
+# Installing All Modules
+
+To install all available modules for the Alphabot2, you can clone the entire repository into your `catkin_ws/src`:
+```bash
+cd ~/catkin_ws/src
+git clone https://github.com/Kons-5/ROS-for-the-Alphabot2
+```
+
+## Launching the ROS node
+
+This repository includes a "super node" setup, which allows you to launch all nodes within this repository using a single launch file called `launch_all.launch`.
+
+```bash
+cd ~/catkin_ws
+source devel/setup.bash
+roslaunch ROS-for-the-Alphabot2 launch_all.launch
+```
+
+## Configuration
+
+The configuration for the "super node" follows the same pattern as described in the individual module sections. Please refer to the respective sections for detailed configuration options.
+
+Examples:
+```
+roslaunch ROS-for-the-Alphabot2 launch_all.launch enable_raw:=true base_link_diameter:=0.12 max_speed:=1.2
+```
 
 # Web Control
 
@@ -11,12 +42,12 @@ The Web Control module is a ROS node that provides moving, and pan and tilt func
 
 ## Installation
 
-To use the Web Control module, you can clone just the `web_control` folder within this repository into your `catkin_ws/src` using `svn`:
+To install the Web Control module individually, you can clone just the `web_control` folder within this repository into your `catkin_ws/src` using `svn`:
 ```bash
 cd ~/catkin_ws/src
 svn checkout https://github.com/Kons-5/ROS-for-the-Alphabot2/trunk/web_control
 ```
-Alternatively, you can clone the entire repository and then copy the `web_control` folder:
+Alternatively, you can clone the entire repository outside of `catkin_ws/src` and then copy the `web_control` folder:
 ```bash
 cd ~
 git clone https://github.com/Kons-5/ROS-for-the-Alphabot2
@@ -32,5 +63,20 @@ roslaunch web_control web_control.launch
 ```
 
 ## Configuration
+
+Different Alphabot2 models may have varying `base_link` diameters (the robot's main body diameter) and maximum speeds. These parameters can be set through the `roslaunch` command. By default, they take the values of 0.1 [m] for diameter and 1.5 [m/s] for maximum speed. You can modify these values as needed for your specific robot model.
+
+Example:
+```bash
+roslaunch web_control web_control.launch base_link_diameter:=0.12 max_speed:=1.2
+```
+This command sets the `base_link_diameter` to 0.12 [m] and the `max_speed` to 1.2 [m/s].
+
+Alternatively, the default values can be overwritten inside the `web_control.launch` file:
+```bash
+<!-- Default parameters -->
+<arg name="base_link_diameter" default="0.1" />
+<arg name="max_speed" default="1.5" />
+```
 
 # (...) future modules...
