@@ -4,7 +4,7 @@ Welcome to the [Modules](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Mo
 
 In this section, you will find the following:
 - **[Installing All Modules](#installing-all-modules):** Instructions for cloning the entire repository to access all available modules.
-- **[Motor Driver Node](#motion-driver-node):** A ROS node that enables moving, and pan and tilt functionalities via a web interface.
+- **[Motor Driver Node](#motor-driver-node):** A ROS node that enables moving, and pan and tilt functionalities via a web interface.
 - *(More modules will be added as they are developed.)*
 
 The modules can be installed as a pack inside a "super node" or they may be installed individually.
