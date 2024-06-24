@@ -8,7 +8,7 @@
 
 # Before Starting
 
-The default operating system for Raspberry Pi is Raspberry Pi OS, which is based on Debian. Unfortunately, ROS is not supported on Debian. Therefore, we need to use **Ubuntu OS** for our purposes. Since we do not require a desktop environment, we can install Ubuntu Server instead of Ubuntu Desktop to save space and use fewer resources.
+The [Waveshare Alphabot2-Pi](https://www.waveshare.com/wiki/AlphaBot2) robot comes equipped with a Raspberry Pi. The default operating system for Raspberry Pi is Raspberry Pi OS, which is based on Debian. Unfortunately, ROS is not supported on Debian. Therefore, we need to use **Ubuntu OS** for our purposes. Since we do not require a desktop environment, we can install Ubuntu Server instead of Ubuntu Desktop to save space and use fewer resources.
 
 ### Recommended OS Version
 This guide uses Ubuntu 20.04.6 LTS Server for this setup. As previously mentioned, this is a headless installation, which means it does not include a graphical user interface.
