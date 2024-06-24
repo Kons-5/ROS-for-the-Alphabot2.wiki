@@ -17,7 +17,7 @@ cd ~/catkin_ws/src
 git clone https://github.com/Kons-5/ROS-for-the-Alphabot2
 ```
 
-## Launching the ROS node
+### Launching the ROS node
 
 This repository includes a "super node" setup, which allows you to launch all nodes within this repository using a single launch file called `launch_all.launch`:
 
@@ -32,7 +32,7 @@ The `launch_all.launch` file is designed to start all necessary nodes for the Al
 - `web_control`
 - `...`
 
-## Configuration
+### Configuration
 
 The configuration for the "super node" follows the same pattern as described in the individual module sections. Please refer to the respective sections for detailed configuration options.
 
@@ -45,7 +45,7 @@ roslaunch ROS-for-the-Alphabot2 launch_all.launch enable_raw:=true base_link_dia
 
 The `web_control` module is a ROS node that provides moving, and pan and tilt functionalities to the Alphabot2. It allows users to control the robot via a web interface.
 
-## Installation
+### Installation
 
 To install the Web Control module individually, you can clone just the `web_control` folder within this repository into your `catkin_ws/src` using `svn`:
 ```bash
@@ -59,7 +59,7 @@ git clone https://github.com/Kons-5/ROS-for-the-Alphabot2
 cp -rf ROS-for-the-Alphabot2/web_control ~/catkin_ws/src
 ```
 
-## Launching the ROS node
+### Launching the ROS node
 
 To launch the `web_control` node individually you can type:
 ```bash
@@ -68,7 +68,7 @@ source devel/setup.bash
 roslaunch web_control web_control.launch
 ```
 
-## Configuration
+### Configuration
 
 Different Alphabot2 models may have varying `base_link` diameters (the robot's main body diameter) and maximum speeds. These parameters can be set through the `roslaunch` command. By default, they take the values of 0.1 [m] for diameter and 1.5 [m/s] for maximum speed. You can modify these values as needed for your specific robot model.
 
@@ -85,7 +85,7 @@ Alternatively, the default values can be overwritten inside the `web_control.lau
 <arg name="max_speed" default="1.5" />
 ```
 
-## Usage
+### Usage
 
 After connecting to the Alphabot2 via SSH and launching the node, simply type the Alphabot2's IP address in a web browser followed by the port 8000 to teleoperate the robot in your computer. This is,
 ```
@@ -97,3 +97,79 @@ Alternatively, one might use the Alphabot's local name:
 ```
 https://Alphabot2-XX.local:8000/
 ```
+
+# Raspicam Node
+### Camera Integration
+
+For integrating the camera with the AlphaBot2, we are using the [raspicam_node](https://github.com/UbiquityRobotics/raspicam_node) developed by Ubiquity Robotics. This node provides an interface to the Raspberry Pi camera, allowing it to be used with ROS. However, to ensure compatibility with ROS Noetic, a few tweaks are necessary. Credits to the solution provided on [GitHub issue #112](https://github.com/UbiquityRobotics/raspicam_node/issues/112#issuecomment-982987227).
+
+### Installing raspicam_node
+
+To install the `raspicam_node` for ROS Noetic, follow these steps:
+
+1. **Ensure the camera is working:**
+
+   Make sure the camera works with the `raspistill` command. Edit the `/boot/firmware/config.txt` file and add the following lines below `[all]`:
+
+   ```
+   start_x=1
+   gpu_mem=512
+   ```
+
+   Test the camera:
+
+   ```bash
+   raspistill -v -o test.jpg
+   ```
+
+2. **Clone the raspicam_node repository:**
+
+   ```bash
+   cd ~/catkin_ws/src
+   git clone https://github.com/UbiquityRobotics/raspicam_node
+   ```
+
+3. **Install necessary libraries:**
+
+   ```bash
+   sudo apt install libraspberrypi-dev libraspberrypi0 libpigpiod-if-dev
+   ```
+
+4. **Install additional ROS dependencies:**
+
+   ```bash
+   sudo apt install ros-noetic-compressed-image-transport ros-noetic-camera-info-manager ros-noetic-diagnostic-updater
+   ```
+
+5. **Build the package:**
+
+   ```bash
+   cd ~/catkin_ws
+   catkin_make
+   ```
+6. **Source your workspace:**
+
+   ```bash
+   source ~/catkin_ws/devel/setup.bash
+   ```
+
+7. **Running the raspicam_node:**
+
+   ```bash
+   roslaunch raspicam_node camerav2_1280x960.launch
+   ```
+
+8. **Testing the camera node:**
+
+   On the Raspberry Pi, run the raspicam_node launch file:
+
+   ```bash
+   roslaunch raspicam_node camerav2_[RESOLUTION].launch
+   ```
+Where `[RESOLUTION]` is the resolution with which you wish the camera to work. More topics on this in [Known issues](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Known-Issues).
+
+   On your PC, use `rqt_image_view` to view the camera feed:
+
+   ```bash
+   rqt_image_view
+   ```
