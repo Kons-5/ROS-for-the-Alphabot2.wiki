@@ -89,11 +89,11 @@ Alternatively, the default values can be overwritten inside the `web_control.lau
 
 After connecting to the Alphabot2 via SSH and launching the node, simply type the Alphabot2's IP address in a web browser followed by the port 8000 to teleoperate the robot in your computer. This is,
 ```
-https://[ALPHABOT2'S IP]:8000/
+https://[ALPHABOT'S IP]:8000/
 ```
 This can be found through the router's user interface (instructions may vary with the model). 
 
 Alternatively, one might use the Alphabot's local name:
 ```
-https://Alphabot2-00.local:8000/
+https://Alphabot2-XX.local:8000/
 ```
