@@ -100,6 +100,77 @@ Alternatively, one might use the Alphabot's local name:
 https://Alphabot2-XX.local:8000/
 ```
 
+### Troubleshooting Common Errors and Missing Modules
+
+#### 1. Missing Python Modules
+
+If you encounter errors indicating that specific Python modules are missing, you can usually resolve them by installing the required packages using `pip`. Below are some common errors and their solutions:
+
+##### No module named 'bottle'
+The `bottle` module is a lightweight WSGI micro web framework for Python.
+
+**Solution:**
+```bash
+pip install bottle
+```
+
+##### No module named 'RPi'
+The `RPi.GPIO` module is used to control the GPIO pins on the Raspberry Pi.
+
+**Solution:**
+```bash
+pip install RPi.GPIO
+```
+
+##### No module named 'smbus'
+The `smbus` module is used for I2C communication.
+
+**Solution:**
+```bash
+pip install smbus
+```
+
+#### 2. RuntimeError: Not running on a RPi!
+As explained [here](https://dev.to/admantium/raspberry-pi-tank-kit-assembly-installation-on-ubuntu-server-2004-21ok) this error is quite persistent and occurs when the `RPi.GPIO` module detects that it's not running on a Raspberry Pi. This might be due to improper environment settings or configurations.
+
+**Solution:**
+To solve it, first reinstall `rpi.gpio`.
+
+```bash
+sudo pip3 install rpi.gpio --upgrade
+```
+
+Second, create a new UDEV rule, a new system group, and add the user `pi` to this group:
+
+```bash
+sudo touch /etc/udev/rules.d/91-gpio.rules && echo 'KERNEL=="gpiomem", OWNER="root", GROUP="gpio"' | sudo tee /etc/udev/rules.d/91-gpio.rules
+sudo groupadd -f --system gpio
+sudo usermod -a -G gpio alphabot2
+```
+
+#### 3. No access to /dev/mem. Try running as root!
+This error occurs when the script does not have the required permissions to access GPIO pins.
+
+**Solution:**
+Instead of running your script as root, you can grant the necessary permissions by adding your user to the `gpio` group and configuring udev rules:
+
+1. Create a udev rule:
+   ```bash
+   sudo touch /etc/udev/rules.d/91-gpio.rules
+   echo 'KERNEL=="gpiomem", OWNER="root", GROUP="gpio"' | sudo tee /etc/udev/rules.d/91-gpio.rules
+   ```
+
+2. Add the `gpio` group and add your user to it:
+   ```bash
+   sudo groupadd -f --system gpio
+   sudo usermod -a -G gpio $(whoami)
+   ```
+
+3. Reboot your Raspberry Pi for the changes to take effect:
+   ```bash
+   sudo reboot
+   ```
+
 # Raspicam Node
 ### Camera Integration
 
