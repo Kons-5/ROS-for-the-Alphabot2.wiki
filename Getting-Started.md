@@ -199,7 +199,7 @@ With this setup, you're ready to develop with ROS on your Raspberry Pi.
 ## 4. Optimizing ROS on Raspberry Pi
 The Raspberry Pi, while versatile and powerful for its size, has limitations in terms of processing power, memory, and storage space. To ensure optimal performance when running ROS, it's important to follow best practices to minimize resource consumption and avoid performance bottlenecks. Here are some key practices to consider:
 
-#### Compile with Fewer Cores
+### Compile with Fewer Cores
 
 Compiling large ROS packages can be resource-intensive. Use `catkin_make` with fewer cores to avoid overwhelming the Raspberry Pi's limited resources. For example:
 
@@ -228,6 +228,62 @@ source ~/.bashrc
 
 Now, every time you run `catkin_make`, it will use only 2 cores by default.
 
-#### Externalize Heavy Computation Work
+### Externalize Heavy Computation Work
 
 Offload heavy computation tasks to a more powerful machine. For instance, use the Raspberry Pi for real-time sensor data processing and a remote computer for intensive path planning. This can be done using ROS's multi-machine setup. We will recall this later in the modules section.
+
+### Configuring a Swap Partition on the Raspberry Pi
+
+When working with resource-intensive applications on the Raspberry Pi, you might encounter issues related to insufficient memory. One effective solution is to configure a swap partition. A swap partition provides additional virtual memory by using disk space, which can help prevent your system from running out of RAM.
+
+##### Steps to Configure a Swap Partition
+
+1. **Check Existing Swap Space:**
+
+   Before creating a new swap file, check if swap is already configured:
+   ```bash
+   free -h
+   ```
+
+2. **Create a Swap File:**
+
+   Create a swap file of your desired size. Here, we create a 2GB swap file:
+   ```bash
+   sudo fallocate -l 2G /swapfile
+   ```
+
+   If `fallocate` is not available, you can use `dd`:
+   ```bash
+   sudo dd if=/dev/zero of=/swapfile bs=1M count=2048
+   ```
+
+3. **Set the Correct Permissions:**
+
+   Set the correct permissions for the swap file:
+   ```bash
+   sudo chmod 600 /swapfile
+   ```
+
+4. **Set Up the Swap Space:**
+
+   Set up the swap space and enable it:
+   ```bash
+   sudo mkswap /swapfile
+   sudo swapon /swapfile
+   ```
+
+5. **Verify the Swap Space:**
+
+   Verify that the swap space is active:
+   ```bash
+   sudo swapon --show
+   free -h
+   ```
+
+6. **Make the Swap File Permanent:**
+
+   To make the swap file permanent, add it to `/etc/fstab`:
+   ```bash
+   echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+   ```
+
