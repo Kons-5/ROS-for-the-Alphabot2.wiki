@@ -50,4 +50,30 @@ Move the checkerboard around within the camera’s view to different positions a
 ### 3. **Calibration Results**:
 
 - After capturing enough images, click on the "CALIBRATE" button to start the calibration process. The results will be displayed on the screen.    
-- After calibration, click "SAVE" to save the calibration data, and "UPLOAD" if you want to upload the data to the camera.
+- After calibration, click "SAVE" to save the calibration data, which will provide a .zip with a .yaml file.
+
+## Inserting calibration results into alphabot2
+
+When you launch the raspicam node you should see the following:
+<p align="center">
+   <img src="https://github.com/user-attachments/assets/c3f0fe4c-86d0-409c-95ee-49fef21fe2ff"/>
+</p>
+
+The line in yellow shows that the calibration file needs to be placed in the following directory:
+```
+/home/alphabot2/.ros/camera_info/
+```
+
+Copy the calibration file to the `camera_info` directory. Replace `<path_to_calibration_file>` with the actual path to your calibration file.
+```bash
+cp <path_to_calibration_file>/camerav2_[YOUR RESOLUTION].yaml /home/alphabot2/.ros/camera_info/
+```
+Finally, ensure that the calibration file is correctly placed by listing the contents of the `camera_info` directory:
+```bash
+ls /home/alphabot2/.ros/camera_info/
+```
+You should see the `camerav2_[YOUR RESOLUTION].yaml` file listed.
+
+
+
+
