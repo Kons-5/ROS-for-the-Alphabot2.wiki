@@ -43,22 +43,54 @@ Examples:
 roslaunch ROS-for-the-Alphabot2 launch_all.launch enable_raw:=true base_link_diameter:=0.12 max_speed:=1.2
 ```
 
+# AlphaBot Drivers
+
+The `alphabot_drivers` package provides the necessary low-level drivers to interface with the AlphaBot2 hardware. This package includes the motor control, PWM control for servos, and other hardware interactions required by the AlphaBot2 robot.
+
+### Features
+
+- **Motor Control**: Provides functions to control the AlphaBot2 motors for movement.
+- **Servo Control**: Interfaces with the PWM controller to manage servo positions for pan and tilt functionalities.
+- **Sensor Integration**: Allows integration with various sensors mounted on the AlphaBot2.
+
+### Usage
+
+The `alphabot_drivers` package is used by higher-level control nodes, such as the `web_control` module, to interface with the hardware components of the AlphaBot2. There is no need for direct user interaction with this package under normal usage scenarios.
+
 # Motor Driver Node
 
 The `web_control` module is a ROS node that provides moving, and pan and tilt functionalities to the Alphabot2. It allows users to control the robot via a web interface.
 
 ### Installation
 
-To install the Web Control module individually, you can clone just the `web_control` folder within this repository into your `catkin_ws/src` using `svn`:
-```bash
-cd ~/catkin_ws/src
-svn checkout https://github.com/Kons-5/ROS-for-the-Alphabot2/trunk/web_control
-```
-Alternatively, you can clone the entire repository outside of `catkin_ws/src` and then copy the `web_control` folder:
+To install the Web Control module along with the required driver package, follow these steps:
+
+#### Option 1: Install Individually Using `svn`
+
+1. Navigate to your catkin workspace source directory:
+
+   ```bash
+   cd ~/catkin_ws/src
+   ```
+
+2. Checkout the `web_control` module using `svn`:
+
+   ```bash
+   svn checkout https://github.com/Kons-5/ROS-for-the-Alphabot2/trunk/web_control
+   ```
+
+3. Checkout the `alphabot_drivers` module using `svn`:
+
+   ```bash
+   svn checkout https://github.com/Kons-5/ROS-for-the-Alphabot2/trunk/alphabot_drivers
+   ```
+
+Alternatively, you can clone the entire repository outside of `catkin_ws/src` and then copy the `web_control` and the `alphabot_drivers` folder:
 ```bash
 cd ~
 git clone https://github.com/Kons-5/ROS-for-the-Alphabot2
 cp -rf ROS-for-the-Alphabot2/web_control ~/catkin_ws/src
+cp -rf ROS-for-the-Alphabot2/alphabot_drivers ~/catkin_ws/src
 ```
 
 ### Launching the ROS node
