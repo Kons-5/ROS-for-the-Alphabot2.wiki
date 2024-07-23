@@ -1,1 +1,5 @@
-(...)
+## Camera Resolution and Calibration
+
+There is a known issue with the raspicam node concerning the minimum supported resolution. According to the [official repository](https://github.com/UbiquityRobotics/raspicam_node), the raspicam officially supports a minimum resolution of 410x308. However, using this resolution results in the loss of raw image publishing functionality, which is crucial for proper camera calibration. The camera calibration process relies on the raw image topic, as detailed in the [ROS monocular calibration tutorial](http://wiki.ros.org/camera_calibration/Tutorials/MonocularCalibration).
+
+This issue appears to be caused by a bug in `raspivid` and, as of now, there is no known solution. Due to this limitation, in order to obtain a resolution that garantees the maximum value of fps, we had to use a non-standard resolution of 400x304, whose default calibration file can be found already in our repo. More information on this workaround can be found in the related [GitHub issue](https://github.com/UbiquityRobotics/raspicam_node/issues/84).
