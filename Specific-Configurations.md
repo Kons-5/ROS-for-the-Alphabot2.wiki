@@ -1,8 +1,41 @@
 # Content
+- [Network Configuration](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Specific-Configurations#network-configuration-for-robot-and-host-computer)
 - [Camera Calibration](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Specific-Configurations#camera-calibration)
 - [Aruco Detection](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Specific-Configurations#aruco-detection-for-alphabot-using-aruco_detect)
 
+# Network Configuration for Robot and Host Computer
 
+First of all, for the Alphabot and the host computer to communicate effectively within the ROS environment, it is crucial to correctly configure the network settings. This configuration allows both devices to share data and operate under the same ROS master, enabling functionalities such as sensor data acquisition, command issuing, and monitoring.
+
+### Essential Network Setup
+
+1. **On the Robot:**
+   - The robot acts as the ROS master, managing the ROS nodes and providing services and parameter settings to other devices on the network.
+
+   ```bash
+   # Setting the robot's hostname and IP
+   export ROS_HOSTNAME=192.168.7.2
+
+   # Setting the ROS_IP variable to the robot's IP
+   export ROS_IP=$ROS_HOSTNAME
+
+   # Defining the ROS master URI to point to the robot
+   export ROS_MASTER_URI=http://192.168.7.2:11311
+   ```
+
+2. **On the Host Computer:**
+   - The host computer (or laptop) is used to control the robot, process data, or visualize outputs. It needs to communicate with the ROS master on the robot.
+
+   ```bash
+   # Setting the host computer's hostname and IP
+   export ROS_HOSTNAME=192.168.7.1
+
+   # Setting the ROS_IP variable to the host computer's IP
+   export ROS_IP=$ROS_HOSTNAME
+
+   # Defining the ROS master URI to point to the robot's ROS master
+   export ROS_MASTER_URI=http://192.168.7.2:11311
+   ```
 
 # Camera Calibration
 
