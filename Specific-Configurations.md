@@ -1,6 +1,6 @@
 # Content
 - [Camera Calibration](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Specific-Configurations#camera-calibration)
-- [Aruco Detection](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Specific-Configurations#aruco-detection-for-alphabot-using-`aruco_detect`)
+- [Aruco Detection](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Specific-Configurations#aruco-detection-for-alphabot-using-aruco_detect)
 
 
 
