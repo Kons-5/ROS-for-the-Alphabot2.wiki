@@ -1,5 +1,7 @@
 # Content
 - [Camera Calibration](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Specific-Configurations#camera-calibration)
+- [Aruco Detection](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Specific-Configurations#aruco-detection-for-alphabot-using-`aruco_detect`)
+
 
 
 # Camera Calibration
@@ -73,6 +75,89 @@ Finally, ensure that the calibration file is correctly placed by listing the con
 ls /home/alphabot2/.ros/camera_info/
 ```
 You should see the `camerav2_[YOUR RESOLUTION].yaml` file listed.
+
+
+# Aruco Detection for Alphabot using `aruco_detect`
+
+The **Alphabot** is equipped with a camera that plays a crucial role in its autonomous navigation system. The `aruco_detect` node detects Aruco markers in images and estimates their poses. It is particularly useful in projects requiring precise localization and navigation, such as those involving autonomous systems. The node publishes the detected markers' poses, which can be used for navigation, mapping, or other purposes.
+
+#### Deployment on Host Computer
+
+To optimize the Alphabot's resources, the `aruco_detect` node should be run on a host computer instead of on the robot itself. This offloading ensures that the computational load does not affect the robot's performance, particularly when handling complex tasks like visual SLAM.
+
+### Configuration Changes for Running on Host Computer
+
+To run `aruco_detect` on a host computer while the Alphabot operates, adjustments are needed in the launch file to correctly remap the camera topics and other parameters. Below are the original and modified versions of the launch file.
+
+#### Original Launch File
+```xml
+<!-- Run the aruco_detect node -->
+<launch>
+  <!-- namespace for camera input -->
+  <arg name="camera" default="/raspicam_node"/>
+  <arg name="image" default="image"/>
+  <arg name="transport" default="compressed"/>
+  <arg name="fiducial_len" default="0.14"/>
+  <arg name="dictionary" default="7"/>
+  <arg name="do_pose_estimation" default="true"/>
+  <!-- If vis_msgs set to true, pose estimation will be published with ROS standard vision_msgs -->
+  <arg name="vis_msgs" default="false"/>
+  <arg name="ignore_fiducials" default="" />
+  <arg name="fiducial_len_override" default="" />
+  <arg name="verbose" default="false"/>
+
+  <node pkg="aruco_detect" name="aruco_detect"
+    type="aruco_detect" output="screen" respawn="false">
+    <param name="image_transport" value="$(arg transport)"/>
+    <param name="publish_images" value="true" />
+    <param name="fiducial_len" value="$(arg fiducial_len)"/>
+    <param name="dictionary" value="$(arg dictionary)"/>
+    <param name="do_pose_estimation" value="$(arg do_pose_estimation)"/>
+    <param name="vis_msgs" value="$(arg vis_msgs)"/>
+    <param name="ignore_fiducials" value="$(arg ignore_fiducials)"/>
+    <param name="fiducial_len_override" value="$(arg fiducial_len_override)"/>
+    <param name="verbose" value="$(arg verbose)"/>
+    <remap from="camera/compressed" 
+        to="$(arg camera)/$(arg image)/$(arg transport)"/>
+    <remap from="camera_info" to="$(arg camera)/camera_info"/>
+  </node>
+</launch>
+```
+
+#### Modified Launch File for Host Computer
+```xml
+<launch>
+  <!-- Define all necessary parameters -->
+  <arg name="camera_namespace" default="/camera"/>
+  <arg name="image" default="image"/>
+  <arg name="transport" default="compressed"/>
+  <arg name="fiducial_len" default="0.14"/>
+  <arg name="dictionary" default="7"/>
+  <arg name="do_pose_estimation" default="true"/>
+  <arg name="vis_msgs" default="false"/>
+  <arg name="ignore_fiducials" default=""/>
+  <arg name="fiducial_len_override" default=""/>
+  <arg name="verbose" default="false"/>
+
+  <!-- aruco_detect node configuration -->
+  <node pkg="aruco_detect" name="aruco_detect" type="aruco_detect" output="screen">
+    <param name="image_transport" value="$(arg transport)"/>
+    <param name="publish_images" value="true"/>
+    <param name="fiducial_len" value="$(arg fiducial_len)"/>
+    <param name="dictionary" value="$(arg dictionary)"/>
+    <param name="do_pose_estimation" value="true"/>
+    <param name="vis_msgs" value="false"/>
+    <param name="ignore_fiducials" value="$(arg ignore_fiducials)"/>
+    <param name="fiducial_len_override" value="$(arg fiducial_len_override)"/>
+    <param name="verbose" value="$(arg verbose)"/>
+    
+    <!-- Corrected remapping for camera topics -->
+    <remap from="camera/compressed" to="$(arg camera_namespace)/image/$(arg transport)"/>
+    <remap from="camera_info" to="$(arg camera_namespace)/camera_info"/>
+  </node>
+</launch>
+```
+By running `aruco_detect` on the host computer, the computational load is offloaded from the Alphabot.
 
 
 
