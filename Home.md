@@ -13,6 +13,7 @@ This wiki covers a comprehensive range of topics, including:
 
 - [Getting Started](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Getting-Started): A comprehensive guide on how to setup and install ROS in the Alphabot2
 - [Modules](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Modules): Detailed guides on various modules that make up the Alphabot2 ROS ecosystem, including motor and sensor drivers, aswell as control interfaces
+- [Specific Configurations](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Specific-Configurations): Guides specific to the robot and somo of it's modules
 - [Known Issues](https://github.com/Kons-5/ROS-for-the-Alphabot2/wiki/Known-Issues): A section dedicated to troubleshooting common problems and issues encountered during the setup and operation of the Alphabot2 with ROS.
 
 ### Implementation Status
